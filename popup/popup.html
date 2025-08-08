@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple购买记录导出</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🍎 Apple购买记录导出</h1>
+    </header>
+    
+    <main>
+      <div class="status-section">
+        <div id="page-status" class="status-item">
+          <span class="status-icon">❓</span>
+          <span class="status-text">检测页面中...</span>
+        </div>
+        <div id="records-count" class="status-item hidden">
+          <span class="status-icon">📊</span>
+          <span class="status-text">已检测到: <strong>0</strong> 个应用记录</span>
+        </div>
+      </div>
+      
+      <div class="date-filter-section">
+        <h3>📅 日期筛选</h3>
+        <div class="date-buttons">
+          <button class="date-btn active" data-days="1">1天</button>
+          <button class="date-btn" data-days="7">7天</button>
+          <button class="date-btn" data-days="15">15天</button>
+          <button class="date-btn" data-days="30">30天</button>
+          <button class="date-btn" data-days="all">全部</button>
+        </div>
+        <div class="custom-date">
+          <label for="custom-days">自定义天数：</label>
+          <input type="number" id="custom-days" min="1" max="365" placeholder="输入天数">
+          <span class="custom-unit">天</span>
+        </div>
+      </div>
+      
+      <div class="settings-section">
+        <h3>⚙️ 导出设置</h3>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="include-icons" checked>
+            <span class="checkmark"></span>
+            包含应用图标
+          </label>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="auto-scroll" checked>
+            <span class="checkmark"></span>
+            自动滚动加载全部数据
+          </label>
+        </div>
+      </div>
+      
+      <div class="actions-section">
+        <button id="extract-btn" class="btn primary" disabled>
+          <span class="btn-icon">🔍</span>
+          开始提取数据
+        </button>
+        <button id="export-btn" class="btn secondary" disabled>
+          <span class="btn-icon">📁</span>
+          导出Excel
+        </button>
+      </div>
+      
+      <div id="progress-section" class="progress-section hidden">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="progress-text" class="progress-text">准备中...</div>
+      </div>
+      
+      <div id="result-section" class="result-section hidden">
+        <div class="result-item">
+          <span>✅ 提取完成!</span>
+        </div>
+        <div class="result-stats">
+          <span>总计: <strong id="total-count">0</strong> 个应用</span>
+        </div>
+      </div>
+    </main>
+    
+    <footer>
+      <div class="footer-text">
+        <small>仅提取您自己的购买记录，所有数据在本地处理</small>
+      </div>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

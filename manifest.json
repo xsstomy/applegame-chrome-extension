@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Apple App Store 购买记录导出插件",
+  "version": "1.0.0",
+  "description": "自动提取苹果购买记录页面的App信息并生成包含图标的Excel文件",
+  
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads"
+  ],
+  
+  "host_permissions": [
+    "*://reportaproblem.apple.com/*"
+  ],
+  
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Apple购买记录导出"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["*://reportaproblem.apple.com/*"],
+      "js": ["lib/xlsx.full.min.js", "utils/data-extractor.js", "utils/excel-generator.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/*.js"],
+      "matches": ["*://reportaproblem.apple.com/*"]
+    }
+  ]
+}
